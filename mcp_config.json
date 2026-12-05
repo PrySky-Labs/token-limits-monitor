@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "token-limits-monitor": {
+      "command": "agy-node",
+      "args": [
+        "mcp/server.js"
+      ]
+    }
+  }
+}

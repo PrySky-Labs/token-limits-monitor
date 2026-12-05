@@ -1,0 +1,38 @@
+{
+  "name": "token-limits-monitor",
+  "mcpName": "io.github.PrySky-Labs/token-limits-monitor",
+  "version": "1.1.10",
+  "description": "Usage Quota — 100% local 5-hour session reset timers, AI credits, subscription ROI & per-project spend across Claude Code, OpenAI Codex, Gemini / Antigravity, Cursor & GitHub Copilot.",
+  "author": {
+    "name": "PrySky Labs",
+    "url": "https://prysky.com"
+  },
+  "homepage": "https://prysky.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PrySky-Labs/token-limits-monitor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PrySky-Labs/token-limits-monitor/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "ai-quota": "./bin/ai-quota.js",
+    "token-limits-monitor": "./bin/ai-quota.js"
+  },
+  "keywords": [
+    "gemini-cli-extension",
+    "antigravity",
+    "claude-code",
+    "cursor",
+    "mcp",
+    "usage-quota",
+    "codex",
+    "copilot",
+    "cost-tracker",
+    "token-limits"
+  ]
+}

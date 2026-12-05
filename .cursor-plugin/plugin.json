@@ -1,0 +1,24 @@
+{
+  "name": "token-limits-monitor",
+  "displayName": "Cursor Usage Quota",
+  "description": "100% local monthly & 5-hour reset timers, AI credits, subscription ROI, freshest backup agent, and per-project spend across Cursor, Claude Code, Antigravity, Codex & Copilot. Zero ban risk.",
+  "version": "1.1.10",
+  "author": {
+    "name": "PrySky Labs",
+    "url": "https://prysky.com"
+  },
+  "homepage": "https://prysky.com",
+  "repository": "https://github.com/PrySky-Labs/token-limits-monitor",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "category": "Productivity",
+  "keywords": [
+    "cursor-usage",
+    "usage-quota",
+    "cost-tracker",
+    "token-limits",
+    "claude-code",
+    "mcp"
+  ],
+  "mcpServers": "./.cursor-plugin/mcp.json"
+}
