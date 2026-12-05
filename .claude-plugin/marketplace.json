@@ -10,7 +10,7 @@
     {
       "name": "token-limits-monitor",
       "description": "Claude Code Usage Quota — 100% local 5-hour session reset timers, AI credits, subscription ROI, freshest backup agent & per-project spend across Claude Code, Codex, Gemini, Cursor & Copilot.",
-      "version": "1.1.10",
+      "version": "1.1.11",
       "author": {
         "name": "PrySky Labs",
         "url": "https://prysky.com"

@@ -75,9 +75,14 @@ async function main() {
     return;
   }
 
-  if (cmd === 'sync' && args[1] && args[2] !== undefined) {
+  if (cmd === 'sync' && args[1]) {
     const agentId = args[1].toLowerCase();
-    const pct = Math.max(0, Math.min(100, Math.round(Number(args[2]) || 0)));
+    const numPct = Number(args[2]);
+    if (args[2] === undefined || args[2] === '' || !Number.isFinite(numPct) || numPct < 0 || numPct > 100) {
+      console.error('Invalid percentage. Usage: ai-quota sync <agent> <0..100>');
+      process.exit(1);
+    }
+    const pct = Math.round(numPct);
     const s = snap.summaries.find((x) => x.id === agentId);
     if (!s) {
       console.error(`Unknown agent '${agentId}'.`);

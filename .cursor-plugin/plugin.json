@@ -2,7 +2,7 @@
   "name": "token-limits-monitor",
   "displayName": "Cursor Usage Quota",
   "description": "100% local monthly & 5-hour reset timers, AI credits, subscription ROI, freshest backup agent, and per-project spend across Cursor, Claude Code, Antigravity, Codex & Copilot. Zero ban risk.",
-  "version": "1.1.10",
+  "version": "1.1.11",
   "author": {
     "name": "PrySky Labs",
     "url": "https://prysky.com"

@@ -11,7 +11,7 @@ const core = require('../lib/quota-core');
 
 const SERVER_INFO = {
   name: 'token-limits-monitor',
-  version: '1.1.10'
+  version: '1.1.11'
 };
 
 const TOOLS = [
@@ -117,7 +117,7 @@ function formatSummaryLine(s) {
 async function callTool(name, args = {}) {
   if (name === 'ai_quota_status') {
     const snap = await core.getFullSnapshotAsync();
-    const lines = ['=== AI Usage & Quota (100% Local Telemetry · PrySky Labs) ==='];
+    const lines = ['=== Usage Quota (100% Local Telemetry · PrySky Labs) ==='];
     if (snap.bestAgent) {
       const detail = snap.bestAgent.remainingPct !== null
         ? `${snap.bestAgent.remainingPct}% remaining`
@@ -223,7 +223,12 @@ async function callTool(name, args = {}) {
     }
 
     if (args.action === 'sync_pct') {
-      const pct = Math.max(0, Math.min(100, Math.round(Number(args.remainingPct) || 0)));
+      const rawPct = args.remainingPct !== undefined ? args.remainingPct : args.pct;
+      const numPct = Number(rawPct);
+      if (rawPct === undefined || rawPct === null || rawPct === '' || !Number.isFinite(numPct) || numPct < 0 || numPct > 100) {
+        throw new Error('remainingPct is required and must be a number between 0 and 100 (for example: {"action":"sync_pct","agent":"claude","remainingPct":45}).');
+      }
+      const pct = Math.round(numPct);
       let nextCeiling = prevCal.learnedCeilingUsd || null;
       const usedFrac = (100 - pct) / 100;
       if (summary && summary.statsWindow.usd > 0.05 && usedFrac >= 0.1) {

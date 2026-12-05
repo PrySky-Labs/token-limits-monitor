@@ -1,6 +1,6 @@
 {
   "name": "token-limits-monitor",
-  "version": "1.1.10",
+  "version": "1.1.11",
   "description": "Claude Code Usage Quota — 100% local 5-hour reset timers, AI credits, subscription ROI, freshest backup agent & per-project dollar breakdown for Claude Code.",
   "author": {
     "name": "PrySky Labs",
