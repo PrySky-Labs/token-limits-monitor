@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "token-limits-monitor": {
+    "quota": {
       "command": "agy-node",
       "args": [
         "mcp/server.js"

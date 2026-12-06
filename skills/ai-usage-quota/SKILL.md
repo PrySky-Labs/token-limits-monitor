@@ -5,7 +5,7 @@ description: Check live 5-hour session reset countdowns, monthly model quotas, f
 
 # Usage Quota Skill (by PrySky Labs)
 
-Use the `token-limits-monitor` MCP tools to inspect 100% local AI session telemetry with zero network calls and zero account risk:
+Use the `Usage Quota` MCP tools to inspect 100% local AI session telemetry with zero network calls and zero account risk:
 
 1. **Full Multi-Agent Comparison (`ai_quota_status`):**
    - Call `ai_quota_status` when the user asks how much quota or time is left in their 5-hour windows, how much their subscriptions delivered in API value (`ROI`), or wants an overview across **Claude Code**, **Gemini / Antigravity**, **OpenAI Codex**, **Cursor**, and **GitHub Copilot**.
