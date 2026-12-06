@@ -87,67 +87,107 @@ const TOOLS = [
   }
 ];
 
-function formatSummaryLine(s) {
-  let winStr = '';
+function describeAgentWindow(s) {
+  if (!s) return 'Resting';
   if (s.isCoolingDown) {
-    winStr = `LIMIT HIT (resets in ${core.formatDuration(s.resetsInMs)})`;
-  } else if (s.remainingPct !== null) {
-    winStr = s.quotaType === '5h' && s.windowActive
+    return `LIMIT HIT (resets in ${core.formatDuration(s.resetsInMs)})`;
+  }
+  if (s.remainingPct !== null) {
+    return s.quotaType === '5h' && s.windowActive
       ? `${s.remainingPct}% left (resets in ${core.formatDuration(s.resetsInMs)})`
       : `${s.remainingPct}% left`;
-  } else if (s.quotaType === 'monthly') {
-    winStr = `Monthly Pool (resets in ${core.formatDuration(s.resetsInMs)})`;
-  } else if (s.windowActive) {
-    winStr = `Active 5h window (resets in ${core.formatDuration(s.resetsInMs)})`;
-  } else {
-    winStr = s.hasLogs ? 'Fresh 5h window ready' : 'No local sessions yet';
   }
+  if (s.quotaType === 'monthly') {
+    return s.windowActive ? `Monthly Pool (resets in ${core.formatDuration(s.resetsInMs)})` : 'Monthly Pool ready';
+  }
+  if (s.windowActive) {
+    return `Active 5h window (resets in ${core.formatDuration(s.resetsInMs)})`;
+  }
+  return s.hasLogs ? 'Fresh 5h window ready' : 'No local sessions yet';
+}
+
+function formatSummaryLine(s, isActive) {
+  const prefix = isActive ? '[ACTIVE] ' : '';
+  const winStr = describeAgentWindow(s);
 
   let moneyStr = '';
   if (s.billingMode === 'api') {
-    moneyStr = `Paid API: Spent Today ${core.formatUsd(s.statsToday.meteredUsd)} · 7d ${core.formatUsd(s.stats7d.meteredUsd)}`;
+    moneyStr = `Paid API: Spent Today ${core.formatUsd(s.statsToday.meteredUsd)} · 7d ${core.formatUsd(s.stats7d.meteredUsd)} · 30d ${core.formatUsd(s.stats30d.meteredUsd)}`;
   } else {
     const roi = s.roiMultiple !== null && s.stats30d.usd > 0 ? ` (${s.roiMultiple.toFixed(1)}x ROI)` : '';
-    moneyStr = `Plan $${s.monthlyPrice}/mo: Today Val ${core.formatUsd(s.statsToday.usd)} · 30d Val ${core.formatUsd(s.stats30d.usd)}${roi}`;
+    moneyStr = `Plan $${s.monthlyPrice}/mo: Today Val ${core.formatUsd(s.statsToday.usd)} · 7d ${core.formatUsd(s.stats7d.usd)} · 30d ${core.formatUsd(s.stats30d.usd)}${roi}`;
   }
 
-  return `- ${s.name}: ${winStr} | ${moneyStr} | Today turns: ${s.statsToday.turns} (${core.formatTokens(s.statsWindow.tokens)} win tokens)`;
+  let modelsStr = '';
+  if (Array.isArray(s.topModels) && s.topModels.length > 0) {
+    modelsStr = ` | Window models: ${s.topModels.map((m) => `${m.name} ${core.formatUsd(m.usd)}`).join(' · ')}`;
+  }
+
+  return `- ${prefix}${s.name}: ${winStr} | ${moneyStr} | Today turns: ${s.statsToday.turns} (${core.formatTokens(s.statsWindow.tokens)} win tokens)${modelsStr}`;
+}
+
+function formatSummary30dLine(s30) {
+  if (!s30) return '$0.00';
+  if (s30.activeSubPriceUsd > 0 && s30.meteredApiUsd > 0) {
+    return `${core.formatUsd(s30.apiValueUsd)} API value on $${s30.activeSubPriceUsd}/mo active plans (${s30.roiMultiple.toFixed(1)}x ROI) + ${core.formatUsd(s30.meteredApiUsd)} Paid API`;
+  }
+  if (s30.activeSubPriceUsd > 0) {
+    return `${core.formatUsd(s30.apiValueUsd)} API value on $${s30.activeSubPriceUsd}/mo active plans (${s30.roiMultiple.toFixed(1)}x ROI)`;
+  }
+  if (s30.meteredApiUsd > 0) {
+    return `Paid API spent: ${core.formatUsd(s30.meteredApiUsd)}`;
+  }
+  return `${core.formatUsd(s30.apiValueUsd)} API value`;
 }
 
 async function callTool(name, args = {}) {
   if (name === 'ai_quota_status') {
     const snap = await core.getFullSnapshotAsync();
     const lines = ['=== Usage Quota (100% Local Telemetry · PrySky Labs) ==='];
-    if (snap.bestAgent) {
-      const detail = snap.bestAgent.remainingPct !== null
-        ? `${snap.bestAgent.remainingPct}% remaining`
-        : !snap.bestAgent.windowActive && snap.bestAgent.quotaType === '5h'
-        ? '100% fresh 5h window'
-        : `resets in ${core.formatDuration(snap.bestAgent.resetsInMs)}`;
-      lines.push(`Best Available Now: ${snap.bestAgent.name} (${detail})`);
+    if (snap.activeAgent) {
+      lines.push(`Working Now: ${snap.activeAgent.name} — ${describeAgentWindow(snap.activeAgent)}`);
+    } else {
+      lines.push('Working Now: Resting (all 5h windows fresh)');
     }
+    if (snap.backupAgent) {
+      lines.push(`Backup Ready: ${snap.backupAgent.name} — ${describeAgentWindow(snap.backupAgent)}`);
+    } else if (snap.activeAgent) {
+      lines.push('Backup Ready: No other agents detected on this PC');
+    } else {
+      lines.push('Backup Ready: Waiting for first session');
+    }
+    lines.push(`Last 30 Days: ${formatSummary30dLine(snap.summary30d)}`);
     lines.push('');
-    for (const s of snap.summaries) {
-      lines.push(formatSummaryLine(s));
+
+    const ordered = snap.orderedSummaries || snap.summaries;
+    const detected = ordered.filter((s) => s.isDetected);
+    const undetected = ordered.filter((s) => !s.isDetected);
+
+    for (const s of detected) {
+      lines.push(formatSummaryLine(s, Boolean(snap.activeAgent && snap.activeAgent.id === s.id)));
+    }
+    if (undetected.length > 0) {
+      lines.push(`- Not found on this PC: ${undetected.map((u) => u.name).join(', ')}`);
     }
     return lines.join('\n');
   }
 
   if (name === 'ai_quota_best_agent') {
     const snap = await core.getFullSnapshotAsync();
-    if (!snap.bestAgent) {
+    if (!snap.bestAgent && !snap.activeAgent) {
       return 'No local AI session logs or calibrated limits detected yet on this workstation.';
     }
-    const b = snap.bestAgent;
+    const out = [];
+    if (snap.activeAgent) {
+      out.push(`Working Now: ${snap.activeAgent.name} (${describeAgentWindow(snap.activeAgent)})`);
+    }
+    if (snap.bestAgent) {
+      out.push(`Recommended Agent Right Now: ${snap.bestAgent.name} (${describeAgentWindow(snap.bestAgent)})`);
+    }
+    if (snap.backupAgent && (!snap.bestAgent || snap.backupAgent.id !== snap.bestAgent.id)) {
+      out.push(`Backup Ready: ${snap.backupAgent.name} (${describeAgentWindow(snap.backupAgent)})`);
+    }
     const cooling = snap.summaries.filter((s) => s.isCoolingDown);
-    const out = [
-      `Recommended Agent Right Now: ${b.name}`,
-      b.remainingPct !== null
-        ? `Window Status: ${b.remainingPct}% remaining`
-        : !b.windowActive && b.quotaType === '5h'
-        ? 'Window Status: Fresh 5-hour window (0 recent load)'
-        : `Window Status: Active (resets in ${core.formatDuration(b.resetsInMs)})`
-    ];
     if (cooling.length > 0) {
       out.push(`Currently Cooling Down: ${cooling.map((c) => `${c.name} (${core.formatDuration(c.resetsInMs)})`).join(', ')}`);
     }
@@ -328,6 +368,11 @@ async function handleRequest(msg) {
 }
 
 let rxBuf = Buffer.alloc(0);
+let reqQueue = Promise.resolve();
+
+function enqueueRequest(msg) {
+  reqQueue = reqQueue.then(() => handleRequest(msg)).catch(() => {});
+}
 
 function drainBuffer() {
   while (rxBuf.length > 0) {
@@ -347,14 +392,14 @@ function drainBuffer() {
       if (rxBuf.length < totalNeeded) return;
       const bodyStr = rxBuf.slice(sepIdx + 4, totalNeeded).toString('utf8');
       rxBuf = rxBuf.slice(totalNeeded);
-      try { handleRequest(JSON.parse(bodyStr)); } catch (_) {}
+      try { enqueueRequest(JSON.parse(bodyStr)); } catch (_) {}
     } else {
       const nlIdx = rxBuf.indexOf(0x0a);
       if (nlIdx === -1) return;
       const lineStr = rxBuf.slice(0, nlIdx).toString('utf8').trim();
       rxBuf = rxBuf.slice(nlIdx + 1);
       if (!lineStr) continue;
-      try { handleRequest(JSON.parse(lineStr)); } catch (_) {}
+      try { enqueueRequest(JSON.parse(lineStr)); } catch (_) {}
     }
   }
 }

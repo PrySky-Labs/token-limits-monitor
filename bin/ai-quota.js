@@ -46,14 +46,32 @@ async function main() {
 
   if (cmd === 'best') {
     if (asJson) {
-      console.log(JSON.stringify({ bestAgent: snap.bestAgent || null }, null, 2));
+      console.log(
+        JSON.stringify(
+          {
+            activeAgent: snap.activeAgent || null,
+            backupAgent: snap.backupAgent || null,
+            bestAgent: snap.bestAgent || null
+          },
+          null,
+          2
+        )
+      );
       return;
     }
-    if (!snap.bestAgent) {
+    if (!snap.bestAgent && !snap.activeAgent) {
       console.log('No local AI session logs detected yet.');
       return;
     }
-    console.log(`Best Available Now: ${snap.bestAgent.name}`);
+    if (snap.activeAgent) {
+      console.log(`Working Now:        ${snap.activeAgent.name}`);
+    }
+    if (snap.bestAgent) {
+      console.log(`Best Available Now: ${snap.bestAgent.name}`);
+    }
+    if (snap.backupAgent && (!snap.bestAgent || snap.backupAgent.id !== snap.bestAgent.id)) {
+      console.log(`Backup Ready:       ${snap.backupAgent.name}`);
+    }
     return;
   }
 
@@ -107,28 +125,73 @@ async function main() {
   }
 
   if (asJson) {
-    console.log(JSON.stringify({ bestAgent: snap.bestAgent, agents: snap.summaries }, null, 2));
+    console.log(
+      JSON.stringify(
+        {
+          activeAgent: snap.activeAgent || null,
+          backupAgent: snap.backupAgent || null,
+          bestAgent: snap.bestAgent || null,
+          summary30d: snap.summary30d,
+          agents: snap.orderedSummaries || snap.summaries
+        },
+        null,
+        2
+      )
+    );
     return;
   }
 
   console.log('\nUsage Quota (PrySky Labs · 100% Local Telemetry)\n' + '='.repeat(68));
-  if (snap.bestAgent) {
-    console.log(`Best Available Now: ${snap.bestAgent.name}\n`);
+  if (snap.activeAgent) {
+    const actWin = snap.activeAgent.isCoolingDown
+      ? `Cooling (${core.formatDuration(snap.activeAgent.resetsInMs)})`
+      : snap.activeAgent.remainingPct !== null
+      ? `${snap.activeAgent.remainingPct}% left`
+      : snap.activeAgent.windowActive && snap.activeAgent.quotaType === '5h'
+      ? `Resets in ${core.formatDuration(snap.activeAgent.resetsInMs)}`
+      : 'Active';
+    console.log(`Working Now:  ${snap.activeAgent.name} (${actWin})`);
+  } else {
+    console.log('Working Now:  Resting (all 5h windows fresh)');
   }
-  for (const s of snap.summaries) {
+  if (snap.backupAgent) {
+    console.log(`Backup Ready: ${snap.backupAgent.name}`);
+  } else if (snap.activeAgent) {
+    console.log('Backup Ready: No other agents detected on this PC');
+  }
+  if (snap.summary30d && snap.summary30d.activeSubPriceUsd > 0) {
+    console.log(
+      `Last 30 Days: ${core.formatUsd(snap.summary30d.apiValueUsd)} API value on $${snap.summary30d.activeSubPriceUsd}/mo active plans (${snap.summary30d.roiMultiple.toFixed(1)}x ROI)`
+    );
+  }
+  console.log('');
+
+  const ordered = snap.orderedSummaries || snap.summaries;
+  const detected = ordered.filter((s) => s.isDetected);
+  const undetected = ordered.filter((s) => !s.isDetected);
+
+  for (const s of detected) {
+    const isAct = Boolean(snap.activeAgent && snap.activeAgent.id === s.id);
     const win = s.isCoolingDown
       ? `Cooling (${core.formatDuration(s.resetsInMs)})`
       : s.remainingPct !== null
       ? `${s.remainingPct}% left`
       : s.quotaType === 'monthly'
-      ? `Monthly (${core.formatDuration(s.resetsInMs)})`
+      ? (s.windowActive ? `Monthly (${core.formatDuration(s.resetsInMs)})` : 'Monthly ready')
       : s.windowActive
       ? `Resets in ${core.formatDuration(s.resetsInMs)}`
       : 'Fresh 5h';
     const money = s.billingMode === 'api'
-      ? `Spent Today ${core.formatUsd(s.statsToday.meteredUsd)}`
+      ? `Spent Today ${core.formatUsd(s.statsToday.meteredUsd)} · 30d ${core.formatUsd(s.stats30d.meteredUsd)}`
       : `Plan $${s.monthlyPrice}/mo · 30d Val ${core.formatUsd(s.stats30d.usd)}${s.roiMultiple ? ` (${s.roiMultiple.toFixed(1)}x ROI)` : ''}`;
-    console.log(`- ${s.name.padEnd(21, ' ')} | ${win.padEnd(20, ' ')} | ${money}`);
+    const label = (isAct ? `* ${s.name}` : `  ${s.name}`).padEnd(23, ' ');
+    console.log(`${label} | ${win.padEnd(20, ' ')} | ${money}`);
+    if (Array.isArray(s.topModels) && s.topModels.length > 0) {
+      console.log(`  ${''.padEnd(21, ' ')}   Models: ${s.topModels.map((m) => `${m.name} ${core.formatUsd(m.usd)}`).join(' · ')}`);
+    }
+  }
+  if (undetected.length > 0) {
+    console.log(`  Not found on this PC: ${undetected.map((u) => u.name).join(', ')}`);
   }
   console.log('');
 }

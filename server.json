@@ -14,7 +14,7 @@
                          "registryType":  "mcpb",
                          "identifier":  "https://github.com/PrySky-Labs/token-limits-monitor/releases/download/v1.1.12/token-limits-monitor.mcpb",
                          "version":  "1.1.12",
-                         "fileSha256":  "4ca9938d5080e7c61945a6a795bfaf5fcba0b8e5b7efaef7cb8082ac3dd9c13b",
+                         "fileSha256":  "5f237b7d42ce0517b4234371cb5db57705000020feba2903f67a8d34c84df939",
                          "transport":  {
                                            "type":  "stdio"
                                        }
