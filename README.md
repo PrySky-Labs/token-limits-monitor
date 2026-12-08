@@ -23,16 +23,22 @@ agy plugin install https://github.com/PrySky-Labs/token-limits-monitor
 
 ### 2. Claude Code (`/plugin`)
 ```text
-/plugin marketplace add PrySky-Labs/token-limits-monitor
-/plugin install token-limits-monitor@prysky-labs
+/plugin install PrySky-Labs/token-limits-monitor
 ```
+*(For Claude Code versions older than `v2.1.337`: first run `/plugin marketplace add PrySky-Labs/token-limits-monitor`, then `/plugin install token-limits-monitor@prysky-labs`.)*
 
-### 3. Google Gemini CLI
+### 3. GitHub Copilot CLI
+```bash
+copilot plugin marketplace add PrySky-Labs/token-limits-monitor
+```
+*(Then install `Usage Quota` via `/plugin install` inside `copilot`.)*
+
+### 4. Google Gemini CLI
 ```bash
 gemini extensions install https://github.com/PrySky-Labs/token-limits-monitor
 ```
 
-### 4. Cursor / Any MCP Client (`mcp.json`)
+### 5. Cursor / Grok Build / Any MCP Client (`mcp.json`)
 ```json
 {
   "mcpServers": {

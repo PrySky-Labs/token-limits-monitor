@@ -1,6 +1,6 @@
 {
   "name": "token-limits-monitor",
-  "version": "1.1.12",
+  "version": "1.1.14",
   "description": "Usage Quota — 100% local 5-hour reset timers, AI credits, subscription ROI, freshest backup agent & per-project dollar breakdown across Claude Code, Codex, Gemini, Cursor & Copilot.",
   "author": {
     "name": "PrySky Labs",
