@@ -1,12 +1,12 @@
-**Usage Quota** — see what is left on Claude, Codex, Cursor, Antigravity & Copilot, and when your 5-hour window resets.
+**Usage Quota** — see what is left on your AI coding plans, and when your 5-hour session window resets.
 
-![5 AI Agents](https://img.shields.io/badge/5_AI_Agents-One_Shelf-38bdf8?style=flat-square&labelColor=141926)
+![All AI Plans](https://img.shields.io/badge/All_AI_Plans-One_Shelf-38bdf8?style=flat-square&labelColor=141926)
 ![100% Local](https://img.shields.io/badge/100%25_Local-Zero_Ban_Risk-34d399?style=flat-square&labelColor=141926)
 ![Zero Dependencies](https://img.shields.io/badge/Zero_Dependencies-MCP_%2B_CLI-60a5fa?style=flat-square&labelColor=141926)
 [![By PrySky Labs](https://img.shields.io/badge/By-PrySky_Labs-a78bfa?style=flat-square&labelColor=141926)](https://prysky.com)
 ![License MIT](https://img.shields.io/badge/License-MIT-94a3b8?style=flat-square&labelColor=141926)
 
-Track your **5-hour session windows**, **monthly model quotas**, **AI credits**, **subscription ROI**, and **per-project dollar spend** across **Claude Code**, **OpenAI Codex**, **Google Gemini / Antigravity**, **Cursor**, and **GitHub Copilot** in one place. Built as a **zero-dependency MCP Server + Agent Skill + CLI** for **Antigravity 2.0**, **Claude Code**, **Cursor**, and **Gemini CLI**—100% locally with zero background network calls and zero risk to your accounts.
+Track your **5-hour session windows**, **monthly model quotas**, **AI credits**, **subscription ROI**, and **per-project dollar spend** from standard local session records—with zero background network calls, zero credential access, and zero risk to your accounts. Built as a **zero-dependency MCP Server + Agent Skill + CLI** for **Google Antigravity 2.0**, **Cursor (Grok Build)**, **Claude Code**, **GitHub Copilot CLI**, and **Google Gemini CLI**.
 
 ![Usage Quota Demo](https://raw.githubusercontent.com/PrySky-Labs/token-limits-monitor/main/assets/quota-core-demo-v2.gif)
 

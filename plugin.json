@@ -1,8 +1,8 @@
 {
   "name": "token-limits-monitor",
   "displayName": "Usage Quota",
-  "version": "1.1.14",
-  "description": "100% local 5-hour session reset timers, AI credits, subscription ROI & per-project $ spend across Antigravity, Gemini, Claude Code, Codex & Cursor. Zero ban risk.",
+  "version": "1.1.15",
+  "description": "Usage Quota for Google Antigravity — 100% local 5-hour session reset timers, model quotas, AI credits, subscription ROI & per-project $ spend for Antigravity, Gemini CLI & local CLI workflows. Zero ban risk.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "PrySky Labs",
@@ -11,8 +11,8 @@
   "homepage": "https://prysky.com",
   "repository": "https://github.com/PrySky-Labs/token-limits-monitor",
   "suggestedPrompts": [
-    "Check my 5-hour Usage Quota reset timers and subscription ROI across all agents",
-    "Which AI coding agent has the freshest 5-hour window available right now?",
+    "Check my Google Antigravity 5-hour quota reset timer and subscription ROI",
+    "Which local AI agent window on my machine is freshest right now?",
     "Show my local AI dollar value and token breakdown per project over the last 30 days"
   ]
 }

@@ -1,8 +1,8 @@
 {
   "name": "token-limits-monitor",
   "mcpName": "io.github.PrySky-Labs/token-limits-monitor",
-  "version": "1.1.14",
-  "description": "Usage Quota — 100% local 5-hour session reset timers, AI credits, subscription ROI & per-project spend across Claude Code, OpenAI Codex, Gemini / Antigravity, Cursor & GitHub Copilot.",
+  "version": "1.1.15",
+  "description": "Usage Quota — 100% local 5-hour session reset timers, monthly quotas, AI credits, subscription ROI & per-project spend for MCP coding environments.",
   "author": {
     "name": "PrySky Labs",
     "url": "https://prysky.com"

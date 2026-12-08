@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "prysky-labs",
-  "description": "PrySky Labs plugins for Claude Code — Usage Quota (100% local 5h reset timers, subscription ROI & per-project spend).",
+  "description": "PrySky Labs plugins for Claude Code — Usage Quota (100% local 5h session reset timers, prompt-cache ROI & per-project spend).",
   "owner": {
     "name": "PrySky Labs",
     "url": "https://prysky.com"
@@ -9,8 +9,8 @@
   "plugins": [
     {
       "name": "token-limits-monitor",
-      "description": "Usage Quota — 100% local 5-hour session reset timers, AI credits, subscription ROI, freshest backup agent & per-project spend across Claude Code, Codex, Gemini, Cursor & Copilot.",
-      "version": "1.1.14",
+      "description": "Usage Quota for Claude Code — 100% local 5-hour session reset timers, prompt-cache savings, subscription ROI & per-project dollar breakdown. Zero ban risk.",
+      "version": "1.1.15",
       "author": {
         "name": "PrySky Labs",
         "url": "https://prysky.com"
