@@ -1,13 +1,13 @@
 {
   "name": "token-limits-monitor",
   "mcpName": "io.github.PrySky-Labs/token-limits-monitor",
-  "version": "1.1.17",
+  "version": "1.1.18",
   "description": "Usage Quota — 100% local 5-hour session reset timers, monthly quotas, AI credits, subscription ROI & per-project spend for MCP coding environments.",
   "author": {
     "name": "PrySky Labs",
     "url": "https://prysky.com"
   },
-  "homepage": "https://prysky.com",
+  "homepage": "https://prysky.com/extensions/ai-usage-cost-quota/",
   "repository": {
     "type": "git",
     "url": "https://github.com/PrySky-Labs/token-limits-monitor.git"

@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes to **Usage Quota** are documented in this file.
+
+## [1.1.18] - 2026-12-09
+### Improved
+- **Expanded Product Guide & Troubleshooting FAQ:** Added a dedicated product documentation link, side-by-side tracking architecture comparison, and answers to common 5-hour window, calibration, and subscription ROI questions.
+
+## [1.1.17] - 2026-12-08
+### Improved
+- **Cross-Workstation Subscription Summary:** Unified side-by-side plan value and monthly quota visibility when multiple AI coding subscriptions (`Claude Code`, `OpenAI Codex`, `Google Gemini / Antigravity`, `Cursor`, `Grok Build`, and `GitHub Copilot`) are active on the same workstation.
+
+## [1.1.16] - 2026-12-08
+### Improved
+- **Grok Build Environment Compatibility:** Streamlined workspace recognition, model usage attribution, and 5-hour session window alignment across `Grok Build` desktop and CLI workflows.
+
+## [1.1.15] - 2026-12-08
+### Improved
+- **Platform Integration & Session Discovery Polish:** Refined editor-specific session telemetry matching and workspace label normalization across supported coding environments.
+
+## [1.1.14] - 2026-12-08
+### Added
+- **Grok Build & Kiro Session Support:** Added automatic local telemetry discovery for `Grok Build` desktop and CLI sessions (with `Grok` model rate calculation and symlink deduplication) and `Kiro for VS Code` workspace sessions.
+
+## [1.1.13] - 2026-12-08
+### Improved
+- **Session Telemetry Guardrails & Multi-Agent Shelf Polish:** Hardened local session boundary detection and active-window summary stability across Claude Code, OpenAI Codex, GitHub Copilot, Gemini, and Cursor.
+
+## [1.1.12] - 2026-12-05
+### Added
+- **Active-Agent & Backup Selection (`ai_quota_status` & CLI):** Automatically highlights your active coding agent (`Working Now`), recommends the freshest installed fallback (`Backup Ready`), displays top-2 active window models, and computes 30-day ROI strictly across active subscriptions.
+
+### Improved
+- **Sequential JSON-RPC Request Queue:** Serialized incoming `stdio` MCP requests for deterministic calibration and status snapshots.
+
+## [1.1.10] - 2026-12-04
+### Added
+- **Zero-Dependency MCP Server, Skill & CLI:** Local `stdio` MCP tools (`ai_quota_status`, `ai_quota_best_agent`, `ai_quota_project_costs`, `ai_quota_calibrate`), `ai-usage-quota` skill, and terminal `ai-quota` CLI across `Claude Code`, `Gemini / Antigravity`, `OpenAI Codex`, `Cursor`, and `GitHub Copilot`.

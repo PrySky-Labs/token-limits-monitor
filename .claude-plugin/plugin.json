@@ -1,12 +1,12 @@
 {
   "name": "token-limits-monitor",
-  "version": "1.1.17",
+  "version": "1.1.18",
   "description": "Usage Quota for Claude Code — 100% local 5-hour session reset timers, prompt-cache efficiency, subscription ROI & per-project dollar breakdown for Claude Code and local CLI workflows. Zero ban risk.",
   "author": {
     "name": "PrySky Labs",
     "url": "https://prysky.com"
   },
-  "homepage": "https://prysky.com",
+  "homepage": "https://prysky.com/extensions/ai-usage-cost-quota/",
   "repository": "https://github.com/PrySky-Labs/token-limits-monitor",
   "license": "MIT",
   "mcpServers": {

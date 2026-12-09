@@ -1,23 +1,23 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.PrySky-Labs/token-limits-monitor",
-  "title": "Usage Quota",
-  "description": "100% local 5h reset timers, AI credits, subscription ROI & project spend for MCP clients.",
-  "version": "1.1.17",
-  "websiteUrl": "https://prysky.com",
-  "repository": {
-    "url": "https://github.com/PrySky-Labs/token-limits-monitor",
-    "source": "github"
-  },
-  "packages": [
-    {
-      "registryType": "mcpb",
-      "identifier": "https://github.com/PrySky-Labs/token-limits-monitor/releases/download/v1.1.17/token-limits-monitor.mcpb",
-      "version": "1.1.17",
-      "fileSha256": "b42cd55a8004704a7bd68608be7c7570f3e0ee14992562b647c21a86c674ec2f",
-      "transport": {
-        "type": "stdio"
-      }
-    }
-  ]
+    "$schema":  "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name":  "io.github.PrySky-Labs/token-limits-monitor",
+    "title":  "Usage Quota",
+    "description":  "100% local 5h reset timers, AI credits, subscription ROI \u0026 project spend for MCP clients.",
+    "version":  "1.1.18",
+    "websiteUrl":  "https://prysky.com/extensions/ai-usage-cost-quota/",
+    "repository":  {
+                       "url":  "https://github.com/PrySky-Labs/token-limits-monitor",
+                       "source":  "github"
+                   },
+    "packages":  [
+                     {
+                         "registryType":  "mcpb",
+                         "identifier":  "https://github.com/PrySky-Labs/token-limits-monitor/releases/download/v1.1.18/token-limits-monitor.mcpb",
+                         "version":  "1.1.18",
+                         "fileSha256":  "a942627f11f8b8bd6b1cb319d6cca2280a1f5b6f357abcbcd6711ff91f3030d2",
+                         "transport":  {
+                                           "type":  "stdio"
+                                       }
+                     }
+                 ]
 }
