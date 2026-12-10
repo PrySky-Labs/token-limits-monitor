@@ -2,6 +2,10 @@
 
 All notable changes to **Usage Quota** are documented in this file.
 
+## [1.1.19] - 2026-12-09
+### Improved
+- **Session Window & Package Metadata Consistency:** Refined local session summary alignment and extension manifest metadata across supported desktop and CLI coding environments.
+
 ## [1.1.18] - 2026-12-09
 ### Improved
 - **Expanded Product Guide & Troubleshooting FAQ:** Added a dedicated product documentation link, side-by-side tracking architecture comparison, and answers to common 5-hour window, calibration, and subscription ROI questions.

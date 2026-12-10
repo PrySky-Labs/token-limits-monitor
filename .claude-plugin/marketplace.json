@@ -10,7 +10,7 @@
     {
       "name": "token-limits-monitor",
       "description": "Usage Quota for Claude Code — 100% local 5-hour session reset timers, prompt-cache savings, subscription ROI & per-project dollar breakdown. Zero ban risk.",
-      "version": "1.1.18",
+      "version": "1.1.19",
       "author": {
         "name": "PrySky Labs",
         "url": "https://prysky.com"

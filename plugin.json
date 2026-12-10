@@ -1,7 +1,7 @@
 {
   "name": "token-limits-monitor",
   "displayName": "Usage Quota",
-  "version": "1.1.18",
+  "version": "1.1.19",
   "description": "Usage Quota for Google Antigravity — 100% local 5-hour session reset timers, model quotas, AI credits, subscription ROI & per-project $ spend for Antigravity, Gemini CLI & local CLI workflows. Zero ban risk.",
   "logo": "assets/logo.svg",
   "author": {

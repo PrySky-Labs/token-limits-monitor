@@ -11,7 +11,7 @@ const core = require('../lib/quota-core');
 
 const SERVER_INFO = {
   name: 'token-limits-monitor',
-  version: '1.1.18'
+  version: '1.1.19'
 };
 
 const TOOLS = [
