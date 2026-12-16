@@ -2,7 +2,7 @@
 
 All notable changes to **Usage Quota** are documented in this file.
 
-## [1.1.23] - 2026-12-16
+## [1.1.24] - 2026-12-16
 ### Added
 - **Shared ChatGPT + Codex Pool Notice & Reasoning Burn Weight:** Added explicit `Shared ChatGPT + Codex subscription quota pool` visibility on subscription Codex summaries and decoupled reasoning-tier subscription window burn (`learnedCeilingBurnUsd`) from standard API dollar value and 30-day ROI.
 
