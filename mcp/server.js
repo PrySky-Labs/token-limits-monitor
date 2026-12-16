@@ -122,8 +122,9 @@ function formatSummaryLine(s, isActive) {
   if (Array.isArray(s.topModels) && s.topModels.length > 0) {
     modelsStr = ` | Window models: ${s.topModels.map((m) => `${m.name} ${core.formatUsd(m.usd)}`).join(' · ')}`;
   }
+  const poolNote = s.sharedPoolNote ? ` | [${s.sharedPoolNote}]` : '';
 
-  return `- ${prefix}${s.name}: ${winStr} | ${moneyStr} | Today turns: ${s.statsToday.turns} (${core.formatTokens(s.statsWindow.tokens)} win tokens)${modelsStr}`;
+  return `- ${prefix}${s.name}: ${winStr} | ${moneyStr} | Today turns: ${s.statsToday.turns} (${core.formatTokens(s.statsWindow.tokens)} win tokens)${modelsStr}${poolNote}`;
 }
 
 function formatSummary30dLine(s30) {
@@ -246,13 +247,19 @@ async function callTool(name, args = {}) {
 
     if (args.action === 'hit_limit') {
       let nextCeiling = prevCal.learnedCeilingUsd || null;
+      let nextBurnCeiling = prevCal.learnedCeilingBurnUsd || null;
       if (summary && summary.statsWindow.usd > 0.05) {
         nextCeiling = nextCeiling
           ? Number((nextCeiling * 0.3 + summary.statsWindow.usd * 0.7).toFixed(4))
           : Number(summary.statsWindow.usd.toFixed(4));
+        const winBurn = summary.statsWindow.burnUsd || summary.statsWindow.usd;
+        nextBurnCeiling = nextBurnCeiling
+          ? Number((nextBurnCeiling * 0.3 + winBurn * 0.7).toFixed(4))
+          : Number(winBurn.toFixed(4));
       }
       st.calibrations[agentId] = {
         learnedCeilingUsd: nextCeiling,
+        learnedCeilingBurnUsd: nextBurnCeiling,
         blockedUntilTs: expiresAtTs,
         updatedAt: nowMs
       };
@@ -270,12 +277,16 @@ async function callTool(name, args = {}) {
       }
       const pct = Math.round(numPct);
       let nextCeiling = prevCal.learnedCeilingUsd || null;
+      let nextBurnCeiling = prevCal.learnedCeilingBurnUsd || null;
       const usedFrac = (100 - pct) / 100;
       if (summary && summary.statsWindow.usd > 0.05 && usedFrac >= 0.1) {
         nextCeiling = Number((summary.statsWindow.usd / usedFrac).toFixed(4));
+        const winBurn = summary.statsWindow.burnUsd || summary.statsWindow.usd;
+        nextBurnCeiling = Number((winBurn / usedFrac).toFixed(4));
       }
       st.calibrations[agentId] = {
         learnedCeilingUsd: nextCeiling,
+        learnedCeilingBurnUsd: nextBurnCeiling,
         blockedUntilTs: pct === 0 ? expiresAtTs : null,
         manualSync: { atTs: nowMs, expiresAtTs, remainingPct: pct }
       };
