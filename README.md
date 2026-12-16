@@ -102,7 +102,7 @@ node bin/ai-quota.js projects 30
 
 ## Frequently Asked Questions (FAQ)
 
-### How do I check when my Claude Code or OpenAI Codex 5-hour usage window resets?
+### How do I check when my Claude Code or OpenAI Codex (including shared ChatGPT + Codex subscription pool awareness) 5-hour usage window resets?
 Call `ai_quota_status` in chat (or run `node bin/ai-quota.js status`) to inspect the exact remaining countdown (`resets in 3h 47m`) detected from standard local session timestamps on your workstation. Once the 5-hour rolling window expires without new turns, the agent automatically returns to a fresh ready state.
 
 ### Can an AI usage tracker get my Claude, Cursor, or Antigravity account banned?
