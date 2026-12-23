@@ -3,7 +3,7 @@
   "name": "io.github.PrySky-Labs/token-limits-monitor",
   "title": "Usage Quota",
   "description": "100% local 5h reset timers, shared ChatGPT+Codex pool, AI credits, ROI & project spend via MCP.",
-  "version": "1.1.26",
+  "version": "1.1.27",
   "websiteUrl": "https://prysky.com/extensions/ai-usage-cost-quota/",
   "repository": {
     "url": "https://github.com/PrySky-Labs/token-limits-monitor",
@@ -12,9 +12,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/PrySky-Labs/token-limits-monitor/releases/download/v1.1.26/token-limits-monitor.mcpb",
-      "version": "1.1.26",
-      "fileSha256": "c3367550c8260b09e4d36e966c4735c5665da86de5750631097cedbe9c1c79cf",
+      "identifier": "https://github.com/PrySky-Labs/token-limits-monitor/releases/download/v1.1.27/token-limits-monitor.mcpb",
+      "version": "1.1.27",
+      "fileSha256": "472290cabd9e009ead3e07e97eec4e99960068746f9f52844f4c36dca9f014f6",
       "transport": {
         "type": "stdio"
       }

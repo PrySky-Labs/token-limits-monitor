@@ -11,7 +11,7 @@ const core = require('../lib/quota-core');
 
 const SERVER_INFO = {
   name: 'token-limits-monitor',
-  version: '1.1.26'
+  version: '1.1.27'
 };
 
 const TOOLS = [
@@ -93,9 +93,10 @@ function describeAgentWindow(s) {
     return `LIMIT HIT (resets in ${core.formatDuration(s.resetsInMs)})`;
   }
   if (s.remainingPct !== null) {
-    return s.quotaType === '5h' && s.windowActive
-      ? `${s.remainingPct}% left (resets in ${core.formatDuration(s.resetsInMs)})`
-      : `${s.remainingPct}% left`;
+    const winTag = s.hasOfficialAgyQuota && s.agyActiveWindowKind === 'weekly' ? 'weekly ' : '';
+    return (s.quotaType === '5h' || s.hasOfficialAgyQuota) && s.windowActive && s.resetsInMs > 0
+      ? `${s.remainingPct}% ${winTag}left (resets in ${core.formatDuration(s.resetsInMs)})`
+      : `${s.remainingPct}% ${winTag}left`;
   }
   if (s.quotaType === 'monthly') {
     return s.windowActive ? `Monthly Pool (resets in ${core.formatDuration(s.resetsInMs)})` : 'Monthly Pool ready';
@@ -123,8 +124,26 @@ function formatSummaryLine(s, isActive) {
     modelsStr = ` | Window models: ${s.topModels.map((m) => `${m.name} ${core.formatUsd(m.usd)}`).join(' · ')}`;
   }
   const poolNote = s.sharedPoolNote ? ` | [${s.sharedPoolNote}]` : '';
+  let agyNote = '';
+  if (s.hasOfficialAgyQuota && s.agyQuotaBuckets) {
+    const b = s.agyQuotaBuckets;
+    const parts = [];
+    if (b.gemini5h || b.geminiWeekly) {
+      const gp = [];
+      if (b.gemini5h) gp.push(`5h ${b.gemini5h.remainingPct}%`);
+      if (b.geminiWeekly) gp.push(`7d ${b.geminiWeekly.remainingPct}%`);
+      parts.push(`Gemini ${gp.join(' · ')}`);
+    }
+    if (b.thirdParty5h || b.thirdPartyWeekly) {
+      const tp = [];
+      if (b.thirdParty5h) tp.push(`5h ${b.thirdParty5h.remainingPct}%`);
+      if (b.thirdPartyWeekly) tp.push(`7d ${b.thirdPartyWeekly.remainingPct}%`);
+      parts.push(`Claude/GPT ${tp.join(' · ')}`);
+    }
+    if (parts.length > 0) agyNote = ` | [Official agy CLI: ${parts.join(' | ')}]`;
+  }
 
-  return `- ${prefix}${s.name}: ${winStr} | ${moneyStr} | Today turns: ${s.statsToday.turns} (${core.formatTokens(s.statsWindow.tokens)} win tokens)${modelsStr}${poolNote}`;
+  return `- ${prefix}${s.name}: ${winStr} | ${moneyStr} | Today turns: ${s.statsToday.turns} (${core.formatTokens(s.statsWindow.tokens)} win tokens)${modelsStr}${poolNote}${agyNote}`;
 }
 
 function formatSummary30dLine(s30) {

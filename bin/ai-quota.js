@@ -189,6 +189,25 @@ async function main() {
     if (Array.isArray(s.topModels) && s.topModels.length > 0) {
       console.log(`  ${''.padEnd(21, ' ')}   Models: ${s.topModels.map((m) => `${m.name} ${core.formatUsd(m.usd)}`).join(' · ')}`);
     }
+    if (s.hasOfficialAgyQuota && s.agyQuotaBuckets) {
+      const b = s.agyQuotaBuckets;
+      const poolParts = [];
+      if (b.gemini5h || b.geminiWeekly) {
+        const gp = [];
+        if (b.gemini5h) gp.push(`5h ${b.gemini5h.remainingPct}%`);
+        if (b.geminiWeekly) gp.push(`7d ${b.geminiWeekly.remainingPct}%`);
+        poolParts.push(`Gemini ${gp.join(' · ')}`);
+      }
+      if (b.thirdParty5h || b.thirdPartyWeekly) {
+        const tp = [];
+        if (b.thirdParty5h) tp.push(`5h ${b.thirdParty5h.remainingPct}%`);
+        if (b.thirdPartyWeekly) tp.push(`7d ${b.thirdPartyWeekly.remainingPct}%`);
+        poolParts.push(`Claude/GPT ${tp.join(' · ')}`);
+      }
+      if (poolParts.length > 0) {
+        console.log(`  ${''.padEnd(21, ' ')}   Official agy CLI: ${poolParts.join(' | ')}`);
+      }
+    }
   }
   if (undetected.length > 0) {
     console.log(`  Not found on this PC: ${undetected.map((u) => u.name).join(', ')}`);
