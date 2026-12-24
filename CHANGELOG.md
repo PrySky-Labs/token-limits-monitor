@@ -2,6 +2,10 @@
 
 All notable changes to **Usage Quota** are documented in this file.
 
+## [1.1.28] - 2026-12-24
+### Added
+- **Tencent WorkBuddy / CodeBuddy & Hunyuan Local Session Support:** Added 100% local read-only session telemetry and cumulative step log parsing for **WorkBuddy / CodeBuddy** (`Hunyuan T1` and `Hunyuan TurboS` pricing and active model labels) with cross-source `requestId` deduplication and zero credential file access.
+
 ## [1.1.27] - 2026-12-23
 ### Added
 - **Direct Antigravity CLI (`agy usage`) 5-Hour & Weekly Quota Support:** Automatically reads exact remaining quota percentages and reset times from local Antigravity CLI (`v1.5.22+`) across both **Gemini** and **Claude / GPT** model pools, with active-pool selection and early `< 20%` weekly bottleneck alerts in CLI and MCP status snapshots.

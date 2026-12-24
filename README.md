@@ -88,7 +88,7 @@ node bin/ai-quota.js projects 30
 | **Setup & Account Login** | **Zero setup** — works immediately with no keys or sign-in | Must open 4–5 separate browser billing pages manually | Often reads local auth tokens, cookies, or internal process ports | Requires replacing base API URLs and routing traffic through a proxy |
 | **Account Ban & Security Risk** | **Zero risk** — 100% passive read-only local file inspection | Safe, but slow and interrupts coding flow | High risk — automated pings and port scraping can trigger abuse flags | Exposes source code prompts and API credentials to external servers |
 | **Extra Quota Consumed** | **0 tokens** — never sends background prompts | 0 tokens | Burns your 5-hour quota whenever scheduled wake-up pings fire | Adds proxy latency and cannot wrap flat-rate subscriptions |
-| **All Subscriptions Together** | **Yes** — Claude Code, Codex, Gemini / Antigravity, Cursor / Grok Build & Copilot | No — each vendor only shows its own isolated billing page | Usually locked to a single tool or single AI provider | Only tracks raw API keys; blind to flat `$20–$200/mo` subscriptions |
+| **All Subscriptions Together** | **Yes** — Claude Code, Codex, Gemini / Antigravity, Cursor / Grok Build & Copilot / WorkBuddy | No — each vendor only shows its own isolated billing page | Usually locked to a single tool or single AI provider | Only tracks raw API keys; blind to flat `$20–$200/mo` subscriptions |
 
 ---
 
