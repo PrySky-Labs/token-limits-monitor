@@ -11,7 +11,7 @@ const core = require('../lib/quota-core');
 
 const SERVER_INFO = {
   name: 'token-limits-monitor',
-  version: '1.1.28'
+  version: '1.1.29'
 };
 
 const TOOLS = [
@@ -94,9 +94,13 @@ function describeAgentWindow(s) {
   }
   if (s.remainingPct !== null) {
     const winTag = s.hasOfficialAgyQuota && s.agyActiveWindowKind === 'weekly' ? 'weekly ' : '';
-    return (s.quotaType === '5h' || s.hasOfficialAgyQuota) && s.windowActive && s.resetsInMs > 0
+    const basePct = (s.quotaType === '5h' || s.hasOfficialAgyQuota) && s.windowActive && s.resetsInMs > 0
       ? `${s.remainingPct}% ${winTag}left (resets in ${core.formatDuration(s.resetsInMs)})`
       : `${s.remainingPct}% ${winTag}left`;
+    const burnSuffix = s.burnRate && s.burnRate.willExhaustBeforeReset
+      ? ` [Pace -${s.burnRate.burnPctPerHour}%/h (~${core.formatDuration(s.burnRate.etaZeroMs)} left)]`
+      : '';
+    return `${basePct}${burnSuffix}`;
   }
   if (s.quotaType === 'monthly') {
     return s.windowActive ? `Monthly Pool (resets in ${core.formatDuration(s.resetsInMs)})` : 'Monthly Pool ready';

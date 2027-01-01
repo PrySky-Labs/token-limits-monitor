@@ -2,6 +2,12 @@
 
 All notable changes to **Usage Quota** are documented in this file.
 
+## [1.1.29] - 2027-01-01
+### Added
+- **5-Hour Quota Burn-Rate Forecast & Deterministic UTC Offset Helper:** Added `computeWindowBurnRate` (`-%/h`, ETA to `0%`, and pre-reset exhaustion detection under Law #1 zero-fake-% guards) plus deterministic ASCII `formatLocalUtcOffsetTag`.
+- **Alibaba Qoder CLI (`~/.qoder`) Read-Only Session Accounting:** Added `parseQoderSessionFile` and automatic `~/.qoder/{projects,sessions}` scanning (`Qwen Coder` pricing and Slot 5 title switching) with strict credential-file exclusion.
+- **Antigravity CLI (`v1.6.5+`) `model.quota_bucket` Support:** Unwraps structured `model` objects and routes active pool selection via `quotaBucket` metadata before model-name regex fallback.
+
 ## [1.1.28] - 2026-12-24
 ### Added
 - **Tencent WorkBuddy / CodeBuddy & Hunyuan Local Session Support:** Added 100% local read-only session telemetry and cumulative step log parsing for **WorkBuddy / CodeBuddy** (`Hunyuan T1` and `Hunyuan TurboS` pricing and active model labels) with cross-source `requestId` deduplication and zero credential file access.
